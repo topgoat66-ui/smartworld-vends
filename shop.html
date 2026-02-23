@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartWorld Vends - Shop</title>
+<style>
+/* Body + layout */
+body { font-family: sans-serif; margin:0; padding:0; background:#f7f8fc; display:flex; flex-direction:column; min-height:100vh; }
+main { flex:1; padding:40px 8%; }
+
+/* Navbar */
+.navbar { display:flex; align-items:center; justify-content:space-between; background:#1e3a8a; padding:15px 8%; color:white; position:relative; }
+.navbar h2 { margin:0; font-size:24px; font-weight:bold; }
+#menuToggle { font-size:28px; cursor:pointer; background:none; border:none; color:white; }
+.nav-links { display:none; flex-direction:column; position:absolute; top:60px; right:8%; background:#1e3a8a; border-radius:8px; overflow:hidden; }
+.nav-links a { color:white; padding:12px 20px; text-decoration:none; display:block; transition:0.3s; }
+.nav-links a:hover { background:#163070; }
+.search-bar { padding:8px 12px; font-size:16px; margin-left:20px; border-radius:6px; border:none; outline:none; width:200px; max-width:40%; }
+.search-bar:focus { box-shadow:0 0 5px rgba(30,58,138,0.6); }
+
+/* Hero */
+.hero { background:#1e3a8a; color:white; text-align:center; padding:100px 40px; border-radius:12px; margin-bottom:40px; }
+.hero h1 { font-size:48px; margin-bottom:20px; }
+.hero p { font-size:20px; }
+
+/* Cards */
+.cards { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:25px; margin-bottom:40px; }
+.card { background:white; padding:20px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.1); text-align:center; transition:0.3s; }
+.card:hover { transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.2); }
+.card h3 { color:#1e3a8a; margin-bottom:10px; }
+.card p { color:#555; }
+
+/* Footer */
+footer { text-align:center; background:#111; color:white; padding:20px 8%; font-size:14px; }
+
+@media(max-width:768px){
+  .hero h1 { font-size:36px; }
+  .hero p { font-size:18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h2>SmartWorld Vends</h2>
+  <input type="text" placeholder="Search snacks..." class="search-bar" id="searchInput">
+  <button id="menuToggle">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Explore Our Snacks</h1>
+    <p>See what’s available in our vending machines!</p>
+  </section>
+
+  <!-- Snack Cards -->
+  <section class="cards">
+    <div class="card"><h3>Choco Chip Cookies</h3><p>Delicious cookies available in vending machines!</p></div>
+    <div class="card"><h3>Potato Chips</h3><p>Crunchy and salty!</p></div>
+    <div class="card"><h3>Granola Bars</h3><p>Healthy snack option!</p></div>
+    <div class="card"><h3>Fruit Snacks</h3><p>Sweet and fruity!</p></div>
+    <div class="card"><h3>Soft Drinks</h3><p>Refreshing beverages!</p></div>
+    <div class="card"><h3>Chocolate Bars</h3><p>Indulge your sweet tooth!</p></div>
+  </section>
+</main>
+
+<footer>© 2026 SmartWorld Vends. All rights reserved.</footer>
+
+<script>
+// Hamburger menu toggle
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.querySelector(".nav-links");
+menuToggle.addEventListener("click", () => {
+  navLinks.style.display = navLinks.style.display === "flex" ? "none" : "flex";
+});
+
+// Get search query from homepage
+const urlParams = new URLSearchParams(window.location.search);
+const searchQuery = urlParams.get("search")?.toLowerCase();
+const cards = document.querySelectorAll(".card");
+
+if(searchQuery && cards.length){
+  let firstMatch = null;
+  cards.forEach(card => {
+    const title = card.querySelector("h3").textContent.toLowerCase();
+    const desc = card.querySelector("p").textContent.toLowerCase();
+    if(title.includes(searchQuery) || desc.includes(searchQuery)){
+      card.style.backgroundColor = "#fffae6";
+      card.style.border = "2px solid #1e3a8a";
+      if(!firstMatch) firstMatch = card;
+    } else {
+      card.style.display = "none";
+    }
+  });
+  if(firstMatch) firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// Shop page live search
+const searchBar = document.getElementById("searchInput");
+searchBar.addEventListener("input", () => {
+  const query = searchBar.value.toLowerCase();
+  cards.forEach(card => {
+    const title = card.querySelector("h3").textContent.toLowerCase();
+    const desc = card.querySelector("p").textContent.toLowerCase();
+    card.style.display = (title.includes(query) || desc.includes(query)) ? "block" : "none";
+  });
+});
+
+searchBar.addEventListener("keypress", (e) => {
+  if(e.key === "Enter"){
+    e.preventDefault();
+    const query = searchBar.value.toLowerCase();
+    let firstMatch = null;
+    cards.forEach(card => {
+      const title = card.querySelector("h3").textContent.toLowerCase();
+      const desc = card.querySelector("p").textContent.toLowerCase();
+      if(title.includes(query) || desc.includes(query)){
+        card.style.display = "block";
+        if(!firstMatch) firstMatch = card;
+      } else {
+        card.style.display = "none";
+      }
+    });
+    if(firstMatch) firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartWorld Vends - Home</title>
+<style>
+/* Body + layout */
+body { font-family: sans-serif; margin:0; padding:0; background:#f7f8fc; display:flex; flex-direction:column; min-height:100vh; }
+main { flex:1; padding:40px 8%; }
+
+/* Navbar */
+.navbar { display:flex; align-items:center; justify-content:space-between; background:#1e3a8a; padding:15px 8%; color:white; position:relative; }
+.navbar h2 { margin:0; font-size:24px; font-weight:bold; }
+#menuToggle { font-size:28px; cursor:pointer; background:none; border:none; color:white; }
+.nav-links { display:none; flex-direction:column; position:absolute; top:60px; right:8%; background:#1e3a8a; border-radius:8px; overflow:hidden; }
+.nav-links a { color:white; padding:12px 20px; text-decoration:none; display:block; transition:0.3s; }
+.nav-links a:hover { background:#163070; }
+
+/* Hero */
+.hero { background:#1e3a8a; color:white; text-align:center; padding:100px 40px; border-radius:12px; margin-bottom:40px; }
+.hero h1 { font-size:48px; margin-bottom:20px; }
+.hero p { font-size:20px; }
+
+/* Footer */
+footer { text-align:center; background:#111; color:white; padding:20px 8%; font-size:14px; }
+
+@media(max-width:768px){
+  .hero h1 { font-size:36px; }
+  .hero p { font-size:18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <h2>SmartWorld Vends</h2>
+  <button id="menuToggle">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Welcome to SmartWorld Vends</h1>
+    <p>See what snacks are available in our vending machines!</p>
+  </section>
+</main>
+
+<footer>© 2026 SmartWorld Vends. All rights reserved.</footer>
+
+<!-- Script -->
+<script>
+// Hamburger menu toggle
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.querySelector(".nav-links");
+
+if(menuToggle && navLinks){
+  menuToggle.addEventListener("click", () => {
+    navLinks.style.display = navLinks.style.display === "flex" ? "none" : "flex";
+  });
+}
+</script>
+
+</body>
+</html>

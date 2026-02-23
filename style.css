@@ -1,0 +1,150 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f7f8fc;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1e3a8a;
+  padding: 15px 8%;
+  color: white;
+  position: relative;
+}
+
+.navbar h2 {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#menuToggle {
+  font-size: 28px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Nav links dropdown */
+.nav-links {
+  display: none;
+  flex-direction: column;
+  position: absolute;
+  top: 60px;
+  right: 8%;
+  background-color: #1e3a8a;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.nav-links a {
+  padding: 12px 20px;
+  text-decoration: none;
+  color: white;
+  display: block;
+  transition: background 0.3s;
+}
+
+.nav-links a:hover {
+  background-color: #163070;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  background-color: #1e3a8a;
+  color: white;
+  padding: 120px 8%;
+  border-radius: 10px;
+}
+
+.hero h1 { font-size: 48px; margin-bottom: 20px; }
+.hero p { font-size: 20px; }
+
+/* SNACK CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+  gap: 25px;
+  padding: 50px 8%;
+}
+
+.card {
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.1);
+  text-align:center;
+  transition:all 0.3s ease;
+  cursor: default;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.card h3 { color:#1e3a8a; margin-bottom:10px; }
+.card p { color:#555; }
+
+/* CONTACT FORM */
+form {
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  max-width:500px;
+  margin:0 auto 50px auto;
+}
+
+form input, form textarea {
+  padding:10px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  font-size:16px;
+}
+
+form input:focus, form textarea:focus { border-color:#1e3a8a; outline:none; }
+
+.submit-btn {
+  padding:12px;
+  border:none;
+  border-radius:6px;
+  background-color:#ffce00;
+  color:#1e3a8a;
+  font-weight:bold;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+.submit-btn:hover {
+  transform:translateY(-2px);
+  background-color:#e6b800;
+}
+
+/* FOOTER */
+footer {
+  background-color:#111;
+  color:white;
+  text-align:center;
+  padding:30px 8%;
+  font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h1 { font-size:36px; }
+  .hero p { font-size:18px; }
+  .cards { grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); }
+}
